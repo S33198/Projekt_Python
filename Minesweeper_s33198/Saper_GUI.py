@@ -29,6 +29,7 @@ class Tkinter_Logic():
         self.root.grid_rowconfigure(0, weight=1)
         self.root.grid_columnconfigure(0, weight=1)
 
+
         self.btn = [[None for _ in range(self.tab.size)] for _ in range(self.tab.size)]
         for i in range(self.tab.size):
             for j in range(self.tab.size):
@@ -97,22 +98,21 @@ class Tkinter_Logic():
 
 
     def ShowAllBombs(self):
-        for i in range(self.tab.size):
-            for j in range(self.tab.size):
-                if(self.tab.BombsArray[i][j]):
+        for i, j in self.tab.All_Bombs_Position():
                     self.btn[i][j].config(text="💣", bg="red")
         self.Lose()
 
     def Win(self):
         if not self.saved:
-            self.tab.Win(self.timer_minutes, self.timer_seconds)
+            self.tab.End(self.timer_minutes, self.timer_seconds, "Win")
             label=tk.Label(self.root, text="Win", font=("Arial", 80, "bold"), fg="green")
             label.place(relx=0.5, rely=0.5, anchor="center")
             self.saved = True
+            self.root.after(3000, self.BackToMenu)
 
     def Lose(self):
         if not self.saved:
-            self.tab.Lose(self.timer_minutes, self.timer_seconds)
+            self.tab.End(self.timer_minutes, self.timer_seconds, "Lose")
             label = tk.Label(self.root, text="Lose", font=("Arial", 80, "bold"), fg="red")
             label.place(relx=0.5, rely=0.5, anchor="center")
             self.saved = True

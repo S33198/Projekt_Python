@@ -76,7 +76,7 @@ class Stats:
             bg=self.root["bg"],
             fg="black"
         )
-        self.my_label.pack(padx=150, pady=150, fill="both", expand=True)
+        self.my_label.pack(padx=100, pady=100, fill="both", expand=True)
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

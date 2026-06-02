@@ -11,7 +11,7 @@ class Tkinter_Logic():
         self.tab = tab
         self.root = tk.Tk()
         self.root.title("Saper")
-        self.root.geometry("800x800")
+        self.root.geometry("600x600")
 
         #Grafika z tylu
         self.overlay_image = tk.PhotoImage(file="Images/Menu_overlay.png")
@@ -19,14 +19,12 @@ class Tkinter_Logic():
         self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
         self.root.bind("<Configure>", self.on_resize)
 
-        self.timer = tk.Label(self.root, text="00:00", font=("Arial", 20))
-        #self.timer.grid(row=1, column=0, pady=100)
 
         frame = tk.Frame(self.root,
                          bd=5,
                          relief="raised"
                          )
-        frame.pack(pady=20)
+        frame.grid(row=0, column=0, pady=(20, 5))
         self.root.grid_rowconfigure(0, weight=1)
         self.root.grid_columnconfigure(0, weight=1)
 
@@ -37,8 +35,22 @@ class Tkinter_Logic():
                 btn.grid(row=i, column=j)
                 btn.bind("<Button-3>", lambda e, x=i, y=j: self.RightClick(x, y))
                 self.btn[i][j] = btn
+
+        # Timer
+        self.timer = tk.Label(self.root, text="00:00", font=("Arial", 20))
+        self.timer.grid(row=1, column=0, pady=(5, 20))
+
+        self.root.grid_rowconfigure(0, weight=1)
+        self.root.grid_columnconfigure(0, weight=1)
+        self.root.grid_columnconfigure(0, weight=1)
+
+        #Timer
         self.update_timer()
         self.root.mainloop()
+
+
+
+
     @Is_Game_Over
     def RightClick(self, i, j):
         if(not self.tab.Showed_tab[i][j] and not self.tab.TaggedArray[i][j]):

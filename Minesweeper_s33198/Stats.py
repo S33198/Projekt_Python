@@ -15,6 +15,13 @@ class Stats:
         self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
         self.root.bind('<Configure>', self.on_resize)
 
+        self.Favorite_Mode_Tab = {
+            "EASY": 0,
+            "MEDIUM": 0,
+            "HARD": 0,
+            "IMPOSSIBLE": 0,
+        }
+
         #Zmienna w ktorej trzymam statystyki
         stats = {
             "Wins": 0,
@@ -36,18 +43,22 @@ class Stats:
                 stats["Wins"]+=1
             BestTimeSeconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
             RowTimeSeconds=row["Minutes"]*60+row["Seconds"]
-            if BestTimeSeconds < 0 or BestTimeSeconds >= RowTimeSeconds:
+            if row["Result"]== "Win" and (BestTimeSeconds < 0 or BestTimeSeconds >= RowTimeSeconds):
                 stats["Best Time"][row["Hardness"]] = (row["Minutes"], row["Seconds"])
             stats["Revealed_Cells"]+=row["Revealed_Cells"]
+            self.Favorite_Mode_Tab[row["Hardness"]]+=1
+        stats["Favorite Mode"]=max(self.Favorite_Mode_Tab, key=self.Favorite_Mode_Tab.get)
+
+
 
         print(stats)
 
-        stats_text = ("Wins " + str(stats["Wins"]) + "\nLoses" + str(stats["Losses"]) + "\nBest Time:" + "\nEasy" +
-                      str(stats["Best Time"]["EASY"]) + "\n" + "Medium" +
-                      str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard" +
-                      str(stats["Best Time"]["HARD"]) + "\n" + "Impossible" +
-                      str(stats["Best Time"]["IMPOSSIBLE"]) + "\nFavorite Mode" + str(stats["Favorite Mode"]) +
-                      "Revealed Cells" + str(stats["Revealed_Cells"])
+        stats_text = ("Wins: " + str(stats["Wins"]) + "\nLoses: " + str(stats["Losses"]) + "\nBest Times:" + "\nEasy: " +
+                      str(stats["Best Time"]["EASY"]) + "\n" + "Medium: " +
+                      str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard: " +
+                      str(stats["Best Time"]["HARD"]) + "\n" + "Impossible: " +
+                      str(stats["Best Time"]["IMPOSSIBLE"]) + "\nFavorite Mode: " + str(stats["Favorite Mode"]) +
+                      "\nRevealed Cells: " + str(stats["Revealed_Cells"])
                       )
 
 
@@ -65,7 +76,7 @@ class Stats:
             bg=self.root["bg"],
             fg="black"
         )
-        self.my_label.pack(padx=5, pady=5, fill="both", expand=True)
+        self.my_label.pack(padx=150, pady=150, fill="both", expand=True)
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

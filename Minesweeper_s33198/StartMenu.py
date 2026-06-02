@@ -1,0 +1,61 @@
+﻿import tkinter as tk
+
+import Stats
+from Hardness_Levels import Hardness_Levels
+import Table
+import Saper_GUI
+
+
+class StartMenu:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Menu")
+        self.root.geometry("600x600")
+        self.Hardness = Hardness_Levels
+        self.overlay_image = tk.PhotoImage(file="Images/Menu_overlay.png")
+        self.overlay_label = tk.Label(self.root, image=self.overlay_image)
+        self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
+        self.root.bind('<Configure>', self.on_resize)
+        tk.Label(
+            self.root,
+            text="PLAY SAPER",
+            font=("Times New Roman", 20),
+        ).pack(pady=10)
+        Hard_Levels =["💣EASY💣", "💣MEDIUM💣", "💣HARD💣", "💣IMPOSSIBLE💣"]
+        for i in range (4):
+            tk.Button(
+                self.root,
+                text=Hard_Levels[i],
+                font=("Times New Roman", 20),
+                command=lambda x=i+1: self.PlaySaper(x),
+                width=20,
+            ).pack(pady=15)
+        tk.Button(
+            self.root,
+            text="STATS",
+            font=("Times New Roman", 20),
+            command=lambda x=i + 1: self.OpenStats(),
+            width=20,
+        ).pack(pady=15)
+        self.root.mainloop()
+    def on_resize(self, event):
+        if event.widget == self.root:
+            self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
+    def OpenStats(self):
+        stats = Stats.Stats(self.root)
+    def PlaySaper(self, Hardness):
+        tab = None
+        match Hardness:
+            case 1:
+                tab=Table.Table("EASY")
+            case 2:
+                tab=Table.Table("MEDIUM")
+            case 3:
+                tab=Table.Table("HARD")
+            case 4:
+                tab=Table.Table("IMPOSSIBLE")
+        self.root.destroy()
+        tk = Saper_GUI.Tkinter_Logic(tab)
+
+
+

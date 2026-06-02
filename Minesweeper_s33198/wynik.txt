@@ -49,3 +49,4 @@
 {"Result": "Lose", "Minutes": 0, "Seconds": 4, "Hardness": "MEDIUM", "Revealed_Cells": 15}
 {"Result": "Lose", "Minutes": 0, "Seconds": 4, "Hardness": "HARD", "Revealed_Cells": 8}
 {"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "HARD", "Revealed_Cells": 68}
+{"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "HARD", "Revealed_Cells": 69}

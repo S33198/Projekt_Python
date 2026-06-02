@@ -1,6 +1,6 @@
 ﻿import tkinter as tk
 
-from Hardness_Levels import Hardness_Levels
+from Hardness_Levels import hardness_levels
 from Load import Load
 from Save import Data_Type
 import re
@@ -26,7 +26,7 @@ class Stats:
             "Wins": 0,
             "Losses": 0,
             "Best Time": {
-            key: (-1,-1) for key in Hardness_Levels.keys()
+            key: (-1,-1) for key in hardness_levels.keys()
         },
             "Favorite Mode": "None",
             "Revealed_Cells": 0,
@@ -41,9 +41,9 @@ class Stats:
                 stats["Losses"]+=1
             elif re.search(r"Win", row_tostring ):
                 stats["Wins"]+=1
-            BestTimeSeconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
-            RowTimeSeconds=row["Minutes"]*60+row["Seconds"]
-            if row["Result"]== "Win" and (BestTimeSeconds < 0 or BestTimeSeconds >= RowTimeSeconds):
+            best_time_seconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
+            row_time_seconds=row["Minutes"]*60+row["Seconds"]
+            if row["Result"]== "Win" and (best_time_seconds < 0 or best_time_seconds >= row_time_seconds):
                 stats["Best Time"][row["Hardness"]] = (row["Minutes"], row["Seconds"])
             stats["Revealed_Cells"]+=row["Revealed_Cells"]
             self.Favorite_Mode_Tab[row["Hardness"]]+=1

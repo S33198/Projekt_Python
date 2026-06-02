@@ -55,18 +55,18 @@ class Tkinter_Logic():
 
     @Is_Game_Over
     def RightClick(self, i, j):
-        if(not self.tab.Showed_tab[i][j] and not self.tab.TaggedArray[i][j]):
+        if(not self.tab.showed_tab[i][j] and not self.tab.tagged_array[i][j]):
             self.btn[i][j].config(text="🚩", bg="#add8e6")
-            self.tab.TaggedArray[i][j] = True
+            self.tab.tagged_array[i][j] = True
         else:
-            if(not self.tab.Showed_tab[i][j] and self.tab.TaggedArray[i][j]):
+            if(not self.tab.showed_tab[i][j] and self.tab.tagged_array[i][j]):
                 self.btn[i][j].config(text=" ", bg="SystemButtonFace")
-                self.tab.TaggedArray[i][j] = False
+                self.tab.tagged_array[i][j] = False
     @Is_Game_Over
     def klik(self, i, j):
-        if(not self.tab.Showed_tab[i][j]):
+        if(not self.tab.showed_tab[i][j]):
             print(f"klik {i}, {j}")
-            if(self.tab.BombsArray[i][j]):
+            if(self.tab.bombs_array[i][j]):
                 self.ShowAllBombs()
             else:
                 self.ShowNearNumbers(i, j)
@@ -75,10 +75,10 @@ class Tkinter_Logic():
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
     @check_tkinter_bounds
     def ShowNearNumbers(self, x, y):
-        if self.tab.NearArray[x][y] == 0:
-            self.tab.Showed_tab[x][y] = True
-            self.tab.Revealed_Cells += 1
-            value = self.tab.NearArray[x][y]
+        if self.tab.near_array[x][y] == 0:
+            self.tab.showed_tab[x][y] = True
+            self.tab.revealed_cells += 1
+            value = self.tab.near_array[x][y]
             self.btn[x][y].config(text=str(value) if value != 0 else "", bg="#a9c7ee")
             self.ShowNearNumbers(x-1, y-1)
             self.ShowNearNumbers(x-1, y)
@@ -89,11 +89,11 @@ class Tkinter_Logic():
             self.ShowNearNumbers(x+1, y)
             self.ShowNearNumbers(x+1, y+1)
         else:
-            self.tab.Showed_tab[x][y] = True
-            value = self.tab.NearArray[x][y]
-            self.tab.Revealed_Cells += 1
+            self.tab.showed_tab[x][y] = True
+            value = self.tab.near_array[x][y]
+            self.tab.revealed_cells += 1
             self.btn[x][y].config(text=str(value) if value != 0 else "", bg="#7AA2C4")
-        if(self.tab.Revealed_Cells >= self.tab.size*self.tab.size - self.tab.BombsAmount):
+        if(self.tab.revealed_cells >= self.tab.size*self.tab.size - self.tab.bombs_amount):
             self.Win()
 
 

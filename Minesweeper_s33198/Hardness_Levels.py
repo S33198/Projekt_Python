@@ -1,4 +1,4 @@
-﻿Hardness_Levels={
+﻿hardness_levels={
             "EASY": (5,5),
             "MEDIUM": (7,7),
             "HARD": (10,12),

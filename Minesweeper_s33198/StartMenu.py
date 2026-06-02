@@ -1,7 +1,7 @@
 ﻿import tkinter as tk
 
 import Stats
-from Hardness_Levels import Hardness_Levels
+from Hardness_Levels import hardness_levels
 import Table
 import Saper_GUI
 
@@ -11,7 +11,7 @@ class StartMenu:
         self.root = tk.Tk()
         self.root.title("Menu")
         self.root.geometry("600x600")
-        self.Hardness = Hardness_Levels
+        self.hardness = hardness_levels
         self.overlay_image = tk.PhotoImage(file="Images/Menu_overlay.png")
         self.overlay_label = tk.Label(self.root, image=self.overlay_image)
         self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

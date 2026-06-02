@@ -1,13 +1,13 @@
 ﻿def check_bounds(func):
     def wrapper(self, x, y, *args, **kwargs):
-        if( 0 <= x < self.size and 0 <= y < self.size and not self.BombsArray[x][y]):
+        if( 0 <= x < self.size and 0 <= y < self.size and not self.bombs_array[x][y]):
             return func(self, x, y, *args, **kwargs)
         return None
     return wrapper
 
 def check_tkinter_bounds(func):
     def wrapper(self, x, y, *args, **kwargs):
-        if( 0 <= x < self.tab.size and 0 <= y < self.tab.size and not self.tab.BombsArray[x][y] and not self.tab.Showed_tab[x][y]):
+        if( 0 <= x < self.tab.size and 0 <= y < self.tab.size and not self.tab.bombs_array[x][y] and not self.tab.showed_tab[x][y]):
             return func(self, x, y, *args, **kwargs)
         return None
     return wrapper

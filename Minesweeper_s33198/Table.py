@@ -1,49 +1,49 @@
 ﻿import random
-from Hardness_Levels import Hardness_Levels
+from Hardness_Levels import hardness_levels
 from Save import Save
 from Functions import check_bounds
 
 
 class Table:
-    def __init__(self, Hardness):
-        self.Hardness = Hardness
+    def __init__(self, hardness):
+        self.hardness = hardness
         self.end=False
-        self.size = Hardness_Levels[Hardness][0]
-        self.Showed_tab = [[False for _ in range(self.size)] for _ in range(self.size)]
-        self.Revealed_Cells=0
-        self.BombsAmount = int(Hardness_Levels[Hardness][1])
-        self.BombsArray = [[False for _ in range(self.size)] for _ in range(self.size)]
-        self.TaggedArray = [[False for _ in range(self.size)] for _ in range(self.size)]
+        self.size = hardness_levels[hardness][0]
+        self.showed_tab = [[False for _ in range(self.size)] for _ in range(self.size)]
+        self.revealed_cells=0
+        self.bombs_amount = int(hardness_levels[hardness][1])
+        self.bombs_array = [[False for _ in range(self.size)] for _ in range(self.size)]
+        self.tagged_array = [[False for _ in range(self.size)] for _ in range(self.size)]
 
         #Przypisuje bomby do pol
-        for i in range(self.BombsAmount):
+        for i in range(self.bombs_amount):
             x = random.randint(0, self.size-1)
             y = random.randint(0, self.size-1)
-            while(self.BombsArray[x][y]):
+            while(self.bombs_array[x][y]):
                 x = random.randint(0, self.size - 1)
                 y = random.randint(0, self.size - 1)
-            self.BombsArray[x][y] = True
+            self.bombs_array[x][y] = True
 
         #Wypisuje pomocniczą tabele z bombami w terminalu
         for k in range (self.size):
             for j in range (self.size):
-                if(self.BombsArray[k][j]):
+                if(self.bombs_array[k][j]):
                     print(1, end="")
                 else:
                     print(0, end="")
             print()
 
         #Tworzy tablice pobliskich bomb
-        self.NearArray = [[0 for _ in range(self.size)] for _ in range(self.size)]
+        self.near_array = [[0 for _ in range(self.size)] for _ in range(self.size)]
 
         #Wywoluje funkcje rekurencyjna opisana ponizej
         for i in range(self.size):
             for j in range(self.size):
-                if(self.BombsArray[i][j]):
+                if(self.bombs_array[i][j]):
                     self.Nearest(i, j)
         for k in range(self.size):
             for j in range(self.size):
-                print(self.NearArray[k][j], end="".ljust(4))
+                print(self.near_array[k][j], end="".ljust(4))
             print()
 
     #Rekurencyjna funkcja ustalajaca ile bomb dookola ma ktore pole
@@ -56,24 +56,24 @@ class Table:
         self.Bomb_Nearby(x+1, y-1)
         self.Bomb_Nearby(x+1, y)
         self.Bomb_Nearby(x+1, y+1)
-        self.NearArray[x][y] = -10
+        self.near_array[x][y] = -10
 
     #Tworzy tablice cyfr oznaczajacych odleglosci do bomb
     @check_bounds
     def Bomb_Nearby(self, x, y):
-        self.NearArray[x][y]+=1
+        self.near_array[x][y]+=1
 
     #Wypisuje wynik i przekazuje dane dalej do funkcji zapisujacej
     def End(self, minutes, seconds, Result):
         self.end = True
         print(Result)
-        Save.Save(minutes, seconds, self.Hardness, Result, self.Revealed_Cells)
+        Save.Save(minutes, seconds, self.hardness, Result, self.revealed_cells)
 
     #Generator - podaje pozycje wszystkich bomb
     def All_Bombs_Position(self):
         for i in range(self.size):
             for j in range(self.size):
-                if self.BombsArray[i][j]:
+                if self.bombs_array[i][j]:
                     yield i, j
 
 

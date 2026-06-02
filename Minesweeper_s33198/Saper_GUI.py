@@ -1,6 +1,7 @@
 ﻿import tkinter as tk
 
 from Functions import check_bounds, check_tkinter_bounds, Is_Game_Over
+from StartMenu import StartMenu
 
 
 class Tkinter_Logic():
@@ -11,7 +12,7 @@ class Tkinter_Logic():
         self.tab = tab
         self.root = tk.Tk()
         self.root.title("Saper")
-        self.root.geometry("600x600")
+        self.root.geometry("700x700")
 
         #Grafika z tylu
         self.overlay_image = tk.PhotoImage(file="Images/Menu_overlay.png")
@@ -115,7 +116,10 @@ class Tkinter_Logic():
             label = tk.Label(self.root, text="Lose", font=("Arial", 80, "bold"), fg="red")
             label.place(relx=0.5, rely=0.5, anchor="center")
             self.saved = True
-            self.root.after(10000, self.root.destroy)
+            self.root.after(3000, self.BackToMenu)
+    def BackToMenu(self):
+        self.root.destroy()
+        StartMenu()
     def update_timer(self):
         self.timer_seconds += 1
         if(self.timer_seconds >= 60):

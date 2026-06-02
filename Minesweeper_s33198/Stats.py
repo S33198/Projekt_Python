@@ -1,5 +1,8 @@
 ﻿import tkinter as tk
-from pydoc import text
+
+from Hardness_Levels import Hardness_Levels
+from Load import Load
+from Save import Data_Type
 
 
 class Stats:
@@ -11,17 +14,58 @@ class Stats:
         self.overlay_label = tk.Label(self.root, image=self.overlay_image)
         self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
         self.root.bind('<Configure>', self.on_resize)
+
+        #Zmienna w ktorej trzymam statystyki
+        stats = {
+            "Wins": 0,
+            "Losses": 0,
+            "Best Time": {
+            key: (-1,-1) for key in Hardness_Levels.keys()
+        },
+            "Favorite Mode": "None",
+            "Revealed_Cells": 0,
+        }
+
+        #Liczenie statystyk
+        result=Load.Load()
+        dt=Data_Type()
+        for row in result:
+            if row["Result"]== "Lose":
+                stats["Losses"]+=1
+            elif row["Result"]== "Win":
+                stats["Wins"]+=1
+            BestTimeSeconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
+            RowTimeSeconds=row["Minutes"]*60+row["Seconds"]
+            if BestTimeSeconds < 0 or BestTimeSeconds >= RowTimeSeconds:
+                stats["Best Time"][row["Hardness"]] = (row["Minutes"], row["Seconds"])
+            stats["Revealed_Cells"]+=row["Revealed_Cells"]
+
+        print(stats)
+
+        stats_text = ("Wins " + str(stats["Wins"]) + "\nLoses" + str(stats["Losses"]) + "\nBest Time:" + "\nEasy" +
+                      str(stats["Best Time"]["EASY"]) + "\n" + "Medium" +
+                      str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard" +
+                      str(stats["Best Time"]["HARD"]) + "\n" + "Impossible" +
+                      str(stats["Best Time"]["IMPOSSIBLE"]) + "\nFavorite Mode" + str(stats["Favorite Mode"]) +
+                      "Revealed Cells" + str(stats["Revealed_Cells"])
+                      )
+
+
         tk.Label(
             self.root,
-            text="PLAY SAPER",
-            font=("Times New Roman", 20),
+            text="STATS",
+            fg="red",
+            font=("Times New Roman", 30),
         ).pack(pady=10)
-        tk.Text(
+        self.my_label = tk.Label(
             self.root,
+            text=stats_text,
             font=("Times New Roman", 20),
-            wrap="word"
+            justify="left",
+            bg=self.root["bg"],
+            fg="black"
         )
-        self.my_text.insert("end","dziala to")
+        self.my_label.pack(padx=5, pady=5, fill="both", expand=True)
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

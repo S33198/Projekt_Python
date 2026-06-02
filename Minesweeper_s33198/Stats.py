@@ -3,8 +3,7 @@
 from Hardness_Levels import Hardness_Levels
 from Load import Load
 from Save import Data_Type
-
-
+import re
 class Stats:
     def __init__(self, parent):
         self.root = tk.Toplevel(parent)
@@ -33,13 +32,14 @@ class Stats:
             "Revealed_Cells": 0,
         }
 
-        #Liczenie statystyk
+        #Liczenie statystyk (regex)
         result=Load.Load()
         dt=Data_Type()
         for row in result:
-            if row["Result"]== "Lose":
+            row_tostring = str(row)
+            if re.search(r"Lose", row_tostring ):
                 stats["Losses"]+=1
-            elif row["Result"]== "Win":
+            elif re.search(r"Win", row_tostring ):
                 stats["Wins"]+=1
             BestTimeSeconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
             RowTimeSeconds=row["Minutes"]*60+row["Seconds"]
@@ -77,6 +77,11 @@ class Stats:
             fg="black"
         )
         self.my_label.pack(padx=100, pady=100, fill="both", expand=True)
+
+        #Powrot do menu
+
+
+
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

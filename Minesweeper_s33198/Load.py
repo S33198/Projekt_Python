@@ -3,7 +3,6 @@ from datetime import datetime
 from unittest import result
 from Exceptions import ResultFileBadFormatException, FileNotFoundException
 
-
 class Load:
     @staticmethod
     def Load():

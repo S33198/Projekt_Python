@@ -1,7 +1,7 @@
 ﻿import random
-from Hardness_Levels import hardness_levels
-from Save import Save
-from Functions import check_bounds
+from hardness_levels import hardness_levels
+from file_functions import Save
+from functions import check_bounds
 
 
 class Table:

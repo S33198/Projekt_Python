@@ -1,8 +1,8 @@
 ﻿import tkinter as tk
 
-from Hardness_Levels import hardness_levels
-from Load import Load
-from Save import Data_Type
+from hardness_levels import hardness_levels
+from file_functions import Load
+from file_functions import Data_Type
 import re
 class Stats:
     def __init__(self, parent):

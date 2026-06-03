@@ -1,7 +1,7 @@
 ﻿import tkinter as tk
 
-from Functions import check_bounds, check_tkinter_bounds, Is_Game_Over
-from StartMenu import StartMenu
+from functions import check_bounds, check_tkinter_bounds, Is_Game_Over
+from start_menu import StartMenu
 
 
 class Tkinter_Logic():

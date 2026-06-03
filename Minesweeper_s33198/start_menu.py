@@ -1,9 +1,9 @@
 ﻿import tkinter as tk
 
-import Stats
-from Hardness_Levels import hardness_levels
-import Table
-import Saper_GUI
+from stats import Stats
+from hardness_levels import hardness_levels
+import table
+import saper_gui
 
 
 class StartMenu:
@@ -42,20 +42,20 @@ class StartMenu:
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
     def OpenStats(self):
-        stats = Stats.Stats(self.root)
+        stats = Stats(self.root)
     def PlaySaper(self, Hardness):
         tab = None
         match Hardness:
             case 1:
-                tab=Table.Table("EASY")
+                tab=table.Table("EASY")
             case 2:
-                tab=Table.Table("MEDIUM")
+                tab=table.Table("MEDIUM")
             case 3:
-                tab=Table.Table("HARD")
+                tab=table.Table("HARD")
             case 4:
-                tab=Table.Table("IMPOSSIBLE")
+                tab=table.Table("IMPOSSIBLE")
         self.root.destroy()
-        tk = Saper_GUI.Tkinter_Logic(tab)
+        tk = saper_gui.Tkinter_Logic(tab)
 
 
 

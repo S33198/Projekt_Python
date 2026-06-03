@@ -67,7 +67,7 @@ class Table:
     def End(self, minutes, seconds, Result):
         self.end = True
         print(Result)
-        Save.Save(minutes, seconds, self.hardness, Result, self.revealed_cells)
+        Save(minutes, seconds, self.hardness, Result, self.revealed_cells)
 
     #Generator - podaje pozycje wszystkich bomb
     def All_Bombs_Position(self):

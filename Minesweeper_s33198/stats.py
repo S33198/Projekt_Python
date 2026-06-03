@@ -33,7 +33,7 @@ class Stats:
         }
 
         #Liczenie statystyk (regex)
-        result=Load.Load()
+        result=Load()
         dt=Data_Type()
         for row in result:
             row_tostring = str(row)

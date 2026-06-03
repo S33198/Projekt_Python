@@ -6,6 +6,7 @@ from file_functions import Data_Type
 import re
 class Stats:
     def __init__(self, parent):
+        self.parent = parent
         self.root = tk.Toplevel(parent)
         self.root.title("Stats")
         self.root.geometry("600x600")
@@ -49,10 +50,6 @@ class Stats:
             self.Favorite_Mode_Tab[row["Hardness"]]+=1
         stats["Favorite Mode"]=max(self.Favorite_Mode_Tab, key=self.Favorite_Mode_Tab.get)
 
-
-
-        print(stats)
-
         stats_text = ("Wins: " + str(stats["Wins"]) + "\nLoses: " + str(stats["Losses"]) + "\nBest Times:" + "\nEasy: " +
                       str(stats["Best Time"]["EASY"]) + "\n" + "Medium: " +
                       str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard: " +
@@ -76,12 +73,25 @@ class Stats:
             bg=self.root["bg"],
             fg="black"
         )
-        self.my_label.pack(padx=100, pady=100, fill="both", expand=True)
+        self.my_label.pack(padx=100, pady=30, fill="both", expand=True)
 
         #Powrot do menu
+        self.return_to_menu_label = tk.Label(
+            self.root,
+        )
+        rtm_button = tk.Button(
+            self.root,
+            text="Return to Menu",
+            command=self.return_to_menu,
+            font=("Times New Roman", 12),
+            width=30,
+        )
+        rtm_button.pack(pady=30)
 
-
-
+    def return_to_menu(self):
+        print("returning to menu")
+        self.root.destroy()
+        self.parent.deiconify()
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")

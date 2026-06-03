@@ -62,6 +62,7 @@ class Tkinter_Logic():
             if(not self.tab.showed_tab[i][j] and self.tab.tagged_array[i][j]):
                 self.btn[i][j].config(text=" ", bg="SystemButtonFace")
                 self.tab.tagged_array[i][j] = False
+
     @Is_Game_Over
     def klik(self, i, j):
         if(not self.tab.showed_tab[i][j]):

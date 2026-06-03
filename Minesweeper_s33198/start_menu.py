@@ -34,7 +34,7 @@ class StartMenu:
             self.root,
             text="STATS",
             font=("Times New Roman", 20),
-            command=lambda x=i + 1: self.OpenStats(),
+            command=self.OpenStats,
             width=20,
         ).pack(pady=15)
         self.root.mainloop()
@@ -42,6 +42,7 @@ class StartMenu:
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
     def OpenStats(self):
+        self.root.withdraw()
         stats = Stats(self.root)
     def PlaySaper(self, Hardness):
         tab = None

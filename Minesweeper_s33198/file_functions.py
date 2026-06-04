@@ -1,9 +1,12 @@
 ﻿import json
 from exceptions import ResultFileBadFormatException, FileNotFoundException
 
+#Wynik (Win/Lose), minuty (int), sekundy(int), poziom trudnosci, odsloniete komorki
 def Data_Type():
     return ["Result", "Minutes", "Seconds", "Hardness", "Revealed_Cells"]
 
+
+#Zapis statystyk z danej gry
 @staticmethod
 def Save(minutes, seconds, Hardness, win, Revealed_Cells):
     dt=Data_Type()
@@ -12,6 +15,7 @@ def Save(minutes, seconds, Hardness, win, Revealed_Cells):
         json.dump(data, plik)
         plik.write("\n")
 
+#Wczytywanie poszczegolnych statystyk
 @staticmethod
 def Load():
     try:

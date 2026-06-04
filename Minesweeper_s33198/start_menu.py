@@ -56,7 +56,7 @@ class StartMenu:
             case 4:
                 tab=table.Table("IMPOSSIBLE")
         self.root.destroy()
-        tk = saper_gui.Tkinter_Logic(tab)
+        tk = saper_gui.Saper_GUI(tab)
 
 
 

@@ -1,11 +1,13 @@
 ﻿import random
 from hardness_levels import hardness_levels
 from file_functions import Save
-from functions import check_bounds
+from functions import check_bounds, check_tkinter_bounds
+
 
 
 class Table:
-    def __init__(self, hardness):
+    def __init__(self, hardness, gui = None):
+        self.gui = gui
         self.hardness = hardness
         self.end=False
         self.size = hardness_levels[hardness][0]
@@ -75,6 +77,25 @@ class Table:
             for j in range(self.size):
                 if self.bombs_array[i][j]:
                     yield i, j
+
+    #Mechanika odslaniania pol po kliknieciu
+    @check_tkinter_bounds
+    def ShowNearNumbers(self, x, y):
+        if self.near_array[x][y] == 0:
+            self.showed_tab[x][y] = True
+            self.revealed_cells += 1
+            #self.gui.ShowButton(x, y)
+            self.ShowNearNumbers(x - 1, y - 1)
+            self.ShowNearNumbers(x - 1, y)
+            self.ShowNearNumbers(x - 1, y + 1)
+            self.ShowNearNumbers(x, y - 1)
+            self.ShowNearNumbers(x, y + 1)
+            self.ShowNearNumbers(x + 1, y - 1)
+            self.ShowNearNumbers(x + 1, y)
+            self.ShowNearNumbers(x + 1, y + 1)
+        else:
+            self.showed_tab[x][y] = True
+            self.revealed_cells += 1
 
 
 

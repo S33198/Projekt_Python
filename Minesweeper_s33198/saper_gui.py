@@ -4,12 +4,16 @@ from functions import check_bounds, check_tkinter_bounds, Is_Game_Over
 from start_menu import StartMenu
 
 
-class Tkinter_Logic():
+class Saper_GUI():
     def __init__(self, tab):
+        #ZAPIS
         self.saved=False
+        #timer
         self.timer_seconds = 0
         self.timer_minutes = 0
+        #tablica z klasy (table.py)
         self.tab = tab
+        #okno
         self.root = tk.Tk()
         self.root.title("Saper")
         self.root.geometry("700x700")
@@ -29,7 +33,7 @@ class Tkinter_Logic():
         self.root.grid_rowconfigure(0, weight=1)
         self.root.grid_columnconfigure(0, weight=1)
 
-
+        #Rozstawianie przyciskow na planszy
         self.btn = [[None for _ in range(self.tab.size)] for _ in range(self.tab.size)]
         for i in range(self.tab.size):
             for j in range(self.tab.size):
@@ -70,39 +74,26 @@ class Tkinter_Logic():
             if(self.tab.bombs_array[i][j]):
                 self.ShowAllBombs()
             else:
-                self.ShowNearNumbers(i, j)
+                self.tab.ShowNearNumbers(i, j)
+                self.ShowButtons()
+                if self.tab.revealed_cells >= self.tab.size * self.tab.size - self.tab.bombs_amount:
+                    self.Win()
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
-    @check_tkinter_bounds
-    def ShowNearNumbers(self, x, y):
-        if self.tab.near_array[x][y] == 0:
-            self.tab.showed_tab[x][y] = True
-            self.tab.revealed_cells += 1
-            value = self.tab.near_array[x][y]
-            self.btn[x][y].config(text=str(value) if value != 0 else "", bg="#a9c7ee")
-            self.ShowNearNumbers(x-1, y-1)
-            self.ShowNearNumbers(x-1, y)
-            self.ShowNearNumbers(x-1, y+1)
-            self.ShowNearNumbers(x, y-1)
-            self.ShowNearNumbers(x, y+1)
-            self.ShowNearNumbers(x+1, y-1)
-            self.ShowNearNumbers(x+1, y)
-            self.ShowNearNumbers(x+1, y+1)
-        else:
-            self.tab.showed_tab[x][y] = True
-            value = self.tab.near_array[x][y]
-            self.tab.revealed_cells += 1
-            self.btn[x][y].config(text=str(value) if value != 0 else "", bg="#7AA2C4")
-        if(self.tab.revealed_cells >= self.tab.size*self.tab.size - self.tab.bombs_amount):
-            self.Win()
 
+
+    def ShowButtons(self):
+        for x in range(0, self.tab.size):
+            for y in range(0, self.tab.size):
+                if self.tab.showed_tab[x][y]:
+                    self.btn[x][y].config(text=str(self.tab.near_array[x][y]) if self.tab.near_array[x][y] != 0 else "", bg="#a9c7ee")
 
     def ShowAllBombs(self):
         for i, j in self.tab.All_Bombs_Position():
                     self.btn[i][j].config(text="💣", bg="red")
         self.Lose()
-
+    #Wygrana
     def Win(self):
         if not self.saved:
             self.tab.End(self.timer_minutes, self.timer_seconds, "Win")
@@ -110,7 +101,7 @@ class Tkinter_Logic():
             label.place(relx=0.5, rely=0.5, anchor="center")
             self.saved = True
             self.root.after(3000, self.BackToMenu)
-
+    #Przegrana
     def Lose(self):
         if not self.saved:
             self.tab.End(self.timer_minutes, self.timer_seconds, "Lose")
@@ -118,9 +109,12 @@ class Tkinter_Logic():
             label.place(relx=0.5, rely=0.5, anchor="center")
             self.saved = True
             self.root.after(3000, self.BackToMenu)
+    #Powrot do menu po zakonczeniu gry
     def BackToMenu(self):
         self.root.destroy()
         StartMenu()
+
+    #Odmierzanie czasomierza, konwersja sekundy na minuty
     def update_timer(self):
         self.timer_seconds += 1
         if(self.timer_seconds >= 60):

@@ -16,11 +16,13 @@ class StartMenu:
         self.overlay_label = tk.Label(self.root, image=self.overlay_image)
         self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
         self.root.bind('<Configure>', self.on_resize)
+        #Tworzy menu
         tk.Label(
             self.root,
             text="PLAY SAPER",
             font=("Times New Roman", 20),
         ).pack(pady=10)
+        #przyciski z trybami
         Hard_Levels =["💣EASY💣", "💣MEDIUM💣", "💣HARD💣", "💣IMPOSSIBLE💣"]
         for i in range (4):
             tk.Button(
@@ -38,12 +40,15 @@ class StartMenu:
             width=20,
         ).pack(pady=15)
         self.root.mainloop()
+    #Zachowanie przy resize
     def on_resize(self, event):
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
+    #Otwiera statystyki
     def OpenStats(self):
         self.root.withdraw()
         stats = Stats(self.root)
+    #Rozpoczyna gre
     def PlaySaper(self, Hardness):
         tab = None
         match Hardness:

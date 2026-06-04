@@ -1,4 +1,5 @@
 ﻿import tkinter as tk
+from exceptions import ResultFileBadFormatException, FileNotFoundException
 
 from hardness_levels import hardness_levels
 from file_functions import Load
@@ -34,29 +35,39 @@ class Stats:
         }
 
         #Liczenie statystyk (regex)
-        result=Load()
+        stats_text=""
+        try:
+            result=Load()
+        except (ResultFileBadFormatException, FileNotFoundException) as e:
+            print(f"ERROR: Przechwycono blad: {e}")
+            result=[]
         dt=Data_Type()
-        for row in result:
-            row_tostring = str(row)
-            if re.search(r"Lose", row_tostring ):
-                stats["Losses"]+=1
-            elif re.search(r"Win", row_tostring ):
-                stats["Wins"]+=1
-            best_time_seconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
-            row_time_seconds=row["Minutes"]*60+row["Seconds"]
-            if row["Result"]== "Win" and (best_time_seconds < 0 or best_time_seconds >= row_time_seconds):
-                stats["Best Time"][row["Hardness"]] = (row["Minutes"], row["Seconds"])
-            stats["Revealed_Cells"]+=row["Revealed_Cells"]
-            self.Favorite_Mode_Tab[row["Hardness"]]+=1
-        stats["Favorite Mode"]=max(self.Favorite_Mode_Tab, key=self.Favorite_Mode_Tab.get)
+        if result != []:
+            for row in result:
+                row_tostring = str(row)
+                if re.search(r"Lose", row_tostring ):
+                    stats["Losses"]+=1
+                elif re.search(r"Win", row_tostring ):
+                    stats["Wins"]+=1
+                best_time_seconds=(stats["Best Time"][row["Hardness"]][0] * 60 + stats["Best Time"][row["Hardness"]][1])
+                row_time_seconds=row["Minutes"]*60+row["Seconds"]
+                if row["Result"]== "Win" and (best_time_seconds < 0 or best_time_seconds >= row_time_seconds):
+                    stats["Best Time"][row["Hardness"]] = (row["Minutes"], row["Seconds"])
+                stats["Revealed_Cells"]+=row["Revealed_Cells"]
+                self.Favorite_Mode_Tab[row["Hardness"]]+=1
+            stats["Favorite Mode"]=max(self.Favorite_Mode_Tab, key=self.Favorite_Mode_Tab.get)
+            stats_text = ("Wins: " + str(stats["Wins"]) + "\nLoses: " + str(
+                stats["Losses"]) + "\nBest Times:" + "\nEasy: " +
+                          str(stats["Best Time"]["EASY"]) + "\n" + "Medium: " +
+                          str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard: " +
+                          str(stats["Best Time"]["HARD"]) + "\n" + "Impossible: " +
+                          str(stats["Best Time"]["IMPOSSIBLE"]) + "\nFavorite Mode: " + str(stats["Favorite Mode"]) +
+                          "\nRevealed Cells: " + str(stats["Revealed_Cells"])
+                          )
+        else:
+            stats_text="Nie znaleziono zadnych statystyk"
 
-        stats_text = ("Wins: " + str(stats["Wins"]) + "\nLoses: " + str(stats["Losses"]) + "\nBest Times:" + "\nEasy: " +
-                      str(stats["Best Time"]["EASY"]) + "\n" + "Medium: " +
-                      str(stats["Best Time"]["MEDIUM"]) + "\n" + "Hard: " +
-                      str(stats["Best Time"]["HARD"]) + "\n" + "Impossible: " +
-                      str(stats["Best Time"]["IMPOSSIBLE"]) + "\nFavorite Mode: " + str(stats["Favorite Mode"]) +
-                      "\nRevealed Cells: " + str(stats["Revealed_Cells"])
-                      )
+
 
 
         tk.Label(

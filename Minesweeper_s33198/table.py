@@ -15,7 +15,7 @@ class Table:
         self.revealed_cells=0
         self.bombs_amount = int(hardness_levels[hardness][1])
         self.bombs_array = [[False for _ in range(self.size)] for _ in range(self.size)]
-        self.tagged_array = [[False for _ in range(self.size)] for _ in range(self.size)]
+        self.tagged = set()
 
         #Przypisuje bomby do pol
         for i in range(self.bombs_amount):
@@ -25,15 +25,6 @@ class Table:
                 x = random.randint(0, self.size - 1)
                 y = random.randint(0, self.size - 1)
             self.bombs_array[x][y] = True
-
-        #Wypisuje pomocniczą tabele z bombami w terminalu
-        for k in range (self.size):
-            for j in range (self.size):
-                if(self.bombs_array[k][j]):
-                    print(1, end="")
-                else:
-                    print(0, end="")
-            print()
 
         #Tworzy tablice pobliskich bomb
         self.near_array = [[0 for _ in range(self.size)] for _ in range(self.size)]
@@ -70,6 +61,7 @@ class Table:
         self.end = True
         print(Result)
         Save(minutes, seconds, self.hardness, Result, self.revealed_cells)
+        self.PrintAllTaggedBombsPositions()
 
     #Generator - podaje pozycje wszystkich bomb
     def All_Bombs_Position(self):
@@ -96,6 +88,9 @@ class Table:
         else:
             self.showed_tab[x][y] = True
             self.revealed_cells += 1
+    def PrintAllTaggedBombsPositions(self):
+        bombs= {(x, y) for (x, y) in self.tagged if self.bombs_array[x][y]}
+        print(f"DEV: Player tagged {len(bombs)} bombs")
 
 
 

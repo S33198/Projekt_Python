@@ -60,3 +60,17 @@
 {"Result": "Lose", "Minutes": 0, "Seconds": 12, "Hardness": "EASY", "Revealed_Cells": 15}
 {"Result": "Lose", "Minutes": 1, "Seconds": 2, "Hardness": "EASY", "Revealed_Cells": 18}
 {"Result": "Win", "Minutes": 0, "Seconds": 12, "Hardness": "EASY", "Revealed_Cells": 22}
+{"Result": "Lose", "Minutes": 0, "Seconds": 4, "Hardness": "HARD", "Revealed_Cells": 27}
+{"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "MEDIUM", "Revealed_Cells": 24}
+{"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "MEDIUM", "Revealed_Cells": 2}
+{"Result": "Lose", "Minutes": 0, "Seconds": 4, "Hardness": "HARD", "Revealed_Cells": 48}
+{"Result": "Lose", "Minutes": 0, "Seconds": 3, "Hardness": "HARD", "Revealed_Cells": 0}
+{"Result": "Lose", "Minutes": 0, "Seconds": 1, "Hardness": "HARD", "Revealed_Cells": 0}
+{"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "HARD", "Revealed_Cells": 26}
+{"Result": "Lose", "Minutes": 0{}, "Seconds": 2, "Hardness": "HARD", "Revealed_Cells": 43}
+{"Result": "Lose", "Minutes": 0, "Seconds": 1, "Hardness": "MEDIUM", "Revealed_Cells": 0}
+{"Result": "Lose", "Minutes": 0, "Seconds": 10, "Hardness": "MEDIUM", "Revealed_Cells": 19}
+{"Result": "Lose", "Minutes": 0, "Seconds": 5, "Hardness": "HARD", "Revealed_Cells": 52}
+{"Result": "Lose", "Minutes": 0, "Seconds": 1, "Hardness": "IMPOSSIBLE", "Revealed_Cells": 0}
+{"Result": "Lose", "Minutes": 0, "Seconds": 5, "Hardness": "IMPOSSIBLE", "Revealed_Cells": 8}
+{"Result": "Lose", "Minutes": 0, "Seconds": 2, "Hardness": "EASY", "Revealed_Cells": 18}

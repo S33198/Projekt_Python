@@ -39,7 +39,7 @@ class Saper_GUI():
             for j in range(self.tab.size):
                 btn = tk.Button(frame, text="", width=3, height=2, command=lambda x=i, y=j: self.klik(x, y))
                 btn.grid(row=i, column=j)
-                btn.bind("<Button-3>", lambda e, x=i, y=j: self.RightClick(x, y))
+                btn.bind("<Button-3>", lambda e, x=i, y=j: self.toggle_flag(x, y))
                 self.btn[i][j] = btn
 
         # Timer
@@ -56,18 +56,18 @@ class Saper_GUI():
 
 
 
-
+    #Dodawanie flag
     @Is_Game_Over
-    def RightClick(self, i, j):
-        if(not self.tab.showed_tab[i][j] and not self.tab.tagged_array[i][j]):
-            self.btn[i][j].config(text="🚩", bg="#add8e6")
-            self.tab.tagged_array[i][j] = True
+    def toggle_flag(self, x, y):
+        if (not self.tab.showed_tab[x][y]) and (not (x, y) in self.tab.tagged):
+            self.btn[x][y].config(text="🚩", bg="#add8e6")
+            self.tab.tagged.add((x, y))
         else:
-            if(not self.tab.showed_tab[i][j] and self.tab.tagged_array[i][j]):
-                self.btn[i][j].config(text=" ", bg="SystemButtonFace")
-                self.tab.tagged_array[i][j] = False
+            if(not self.tab.showed_tab[x][y]) and ((x, y) in self.tab.tagged):
+                self.btn[x][y].config(text="", bg="SystemButtonFace")
+                self.tab.tagged.remove((x, y))
 
-    @Is_Game_Over
+    @ Is_Game_Over
     def klik(self, i, j):
         if(not self.tab.showed_tab[i][j]):
             print(f"klik {i}, {j}")
@@ -82,13 +82,13 @@ class Saper_GUI():
         if event.widget == self.root:
             self.overlay_label.place(relx=0.5, rely=0.5, anchor="center")
 
-
+    #Pokazuje przyciski na podstawie tab.showed_tab
     def ShowButtons(self):
         for x in range(0, self.tab.size):
             for y in range(0, self.tab.size):
                 if self.tab.showed_tab[x][y]:
                     self.btn[x][y].config(text=str(self.tab.near_array[x][y]) if self.tab.near_array[x][y] != 0 else "", bg="#a9c7ee")
-
+    #Pokazuje wszystkie bomby i konczy gre (jako przegrana)
     def ShowAllBombs(self):
         for i, j in self.tab.All_Bombs_Position():
                     self.btn[i][j].config(text="💣", bg="red")
